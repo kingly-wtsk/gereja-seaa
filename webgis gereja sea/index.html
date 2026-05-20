@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Peta Gereja Desa Sea</title>
+
+<!-- LEAFLET CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+}
+
+h2{
+    margin:0;
+    padding:15px;
+    background:#1565c0;
+    color:white;
+    text-align:center;
+}
+
+#map{
+    height:92vh;
+    width:100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Peta Gereja Desa Sea</h2>
+
+<div id="map"></div>
+
+<!-- LEAFLET JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// =======================
+// INISIALISASI MAP
+// =======================
+var map = L.map('map').setView([1.4300, 124.7980], 14);
+
+// =======================
+// BASE MAP
+// =======================
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+// =======================
+// ICON CUSTOM (FIX PATH)
+// =======================
+var gerejaIcon = L.icon({
+    iconUrl: 'gereja.png',   // <-- PENTING: pastikan file ada di sini
+    iconSize: [25, 25],
+    iconAnchor: [25, 50],
+    popupAnchor: [0, -45]
+});
+
+// =======================
+// FUNCTION BIAR RAPI (OPSIONAL)
+// =======================
+function tambahMarker(lat, lng, nama){
+    L.marker([lat, lng], {icon: gerejaIcon})
+    .addTo(map)
+    .bindPopup("<b>" + nama + "</b>");
+}
+
+// =======================
+// SEMUA GEREJA
+// =======================
+tambahMarker(1.439692,124.794633,"GPDI Elohim Wen Win");
+tambahMarker(1.439183,124.793986,"GMIM Tumpengan Sea");
+tambahMarker(1.436833,124.793114,"GMIM Bukit Zaitun Sea Mitra");
+tambahMarker(1.438972,124.789517,"GMIM Sinai Patmos Sea Dua");
+tambahMarker(1.438014,124.790369,"Gereja Katolik St. Clemens Sea 2");
+tambahMarker(1.437631,124.795119,"Gereja Baptis Filipi Sea Mitra");
+tambahMarker(1.436458,124.794919,"GPDI Khristos Sea Mitra");
+tambahMarker(1.436722,124.794475,"GBI Thallus Sea Mitra");
+tambahMarker(1.434672,124.794628,"GPI Victory Sea Mitra");
+tambahMarker(1.439794,124.797503,"GMIM Kasih Karunia Sea Satu");
+tambahMarker(1.438142,124.801442,"Gereja Charitas Christi Sea Satu");
+tambahMarker(1.437025,124.802147,"GPDI Pisga CHT Sea Satu");
+tambahMarker(1.435694,124.801650,"GMIM Karunia Sea Satu");
+tambahMarker(1.430792,124.800608,"St. Thomas Aquino Sea");
+tambahMarker(1.429633,124.799700,"GMIM Getsemani Sea");
+tambahMarker(1.432361,124.797647,"GPDI Shekina Sea");
+tambahMarker(1.429444,124.796806,"GMIM Pergamus Sea");
+tambahMarker(1.429378,124.795858,"GPDI Eben Haezar Sea");
+tambahMarker(1.432361,124.792436,"GPDI Rehobot Sea");
+tambahMarker(1.429886,124.792647,"GPDI Haleluya Sea");
+tambahMarker(1.429733,124.792911,"GMIM Trifena Sea");
+tambahMarker(1.426311,124.797597,"GBI Batu Karang Sea");
+tambahMarker(1.425772,124.798094,"GMIM Paulus Sea");
+tambahMarker(1.430739,124.788961,"GBI Anugerah Sea Lestari");
+tambahMarker(1.430761,124.790689,"GMIM Solafide");
+tambahMarker(1.429769,124.790461,"GPDI Griya Sea Lestari");
+tambahMarker(1.430011,124.805314,"Gereja Bethany Sea Raya");
+tambahMarker(1.427425,124.802947,"GPDI El-Gibbor Sea");
+tambahMarker(1.426853,124.803128,"GKMI Syaloom Sea");
+tambahMarker(1.426639,124.803214,"Gereja Advent Sea");
+tambahMarker(1.423989,124.805206,"GPDI Kasih Karunia Sea Lestari");
+tambahMarker(1.426553,124.808453,"GMIM El Jireh Sea");
+tambahMarker(1.421878,124.808125,"GMIM Petra Sea");
+tambahMarker(1.422014,124.808583,"Gereja Pantekosta");
+tambahMarker(1.423594,124.810731,"GMIM G-Wale Warembungan");
+tambahMarker(1.421317,124.810908,"GPDI Immanuel Tenauw");
+tambahMarker(1.423650,124.813725,"GPDI Agapao");
+
+</script>
+
+</body>
+</html>
